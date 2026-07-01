@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChemDB</title>
+</head>
+<body>
+
+    <h1>Elements</h1>
+
+    <!-- Search Form -->
+    <form action="/search" method="GET">
+        <input type="text" name="q" placeholder="Search element">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <!-- Add Element Form -->
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Element Name" required>
+        <input type="text" name="symbol" placeholder="Symbol" required>
+        <button type="submit">Add Element</button>
+    </form>
+
+    <hr>
+
+    <!-- Element List -->
+    <ul>
+    {% for element in elements %}
+        <li>
+            <a href="/element/{{ element[0] }}">
+                {{ element[1] }} ({{ element[2] }})
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>
